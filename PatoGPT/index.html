@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090806"><meta name="description" content="PatoGPT: um quiz de conhecimentos gerais com mais de mil perguntas e um pato muito julgador.">
+  <title>PatoGPT — Pergunte. Responda. E se prepare...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="PatoGPT início"><span class="brand-duck">🦆</span><span><b>Pato</b><strong>GPT</strong><small>Pergunte. Responda. E se prepare...</small></span></a>
+    <nav class="nav" aria-label="Navegação"><a class="nav-link active" href="#inicio">⌂ <span>Início</span></a><button class="nav-link" id="rankingBtn">🏆 <span>Ranking</span></button><a class="nav-link" href="#configuracoes">⚙ <span>Configurações</span></a><button class="nav-link" id="aboutBtn">ⓘ <span>Sobre</span></button></nav>
+    <div class="online"><i></i> PATO ONLINE</div>
+  </header>
+  <main class="page" id="inicio">
+    <section class="hero"><div><span class="eyebrow">✦ O DESAFIO COMEÇA AGORA ✦</span><h1>Você é mais esperto<br>que <em>um pato?</em></h1><p>Mais de mil perguntas. Uma chance de provar seu valor.<br>Um pato de borracha pronto para julgar suas escolhas.</p></div><div class="hero-stamp">🧠 <span>DESAFIO<br>DO DIA</span></div></section>
+    <section class="main-grid">
+      <aside class="left-column">
+        <article class="duck-panel panel"><div class="panel-label">SEU ADVERSÁRIO <span class="live-tag">● AO VIVO</span></div><div class="duck-wrap"><div class="duck-halo"></div><img src="assets/pato.png" alt="Pato de borracha amarelo com expressão debochada" class="duck-img"><span class="crown">♛</span></div><h2>PatoGPT <span class="verified">✓</span></h2><p class="duck-sub">Especialista em perguntas, sarcasmo e julgamentos.</p><div class="speech" id="duckMessage" aria-live="polite"><small>PATOGPT FALANDO...</small><p>Preparado para competir contra alguém que nasceu com penas e sua confiança? 😏</p></div><div class="mood-line"><span>HUMOR DO PATO</span><b id="duckMood">De olho em você 👀</b></div></article>
+        <article class="stats-panel panel"><h3>♛ Seu desempenho</h3><div class="stats-row"><div><strong id="correctCount">0</strong><span>Acertos</span></div><div><strong id="wrongCount">0</strong><span>Erros</span></div><div><strong id="score">0</strong><span>Pontos</span></div></div><div class="record-line">🏆 Recorde <strong id="bestScore">0</strong></div></article>
+      </aside>
+      <section class="center-column">
+        <article class="settings-panel panel" id="configuracoes"><div class="settings-group"><h3>▥ Escolha o nível:</h3><div class="difficulty" role="group" aria-label="Escolha a dificuldade"><button class="difficulty-btn easy" data-level="Fácil"><span>☻</span><b>Fácil</b><small>+10 pts</small></button><button class="difficulty-btn medium selected" data-level="Médio"><span>◉</span><b>Médio</b><small>+20 pts</small></button><button class="difficulty-btn hard" data-level="Difícil"><span>☹</span><b>Difícil</b><small>+30 pts</small></button><button class="difficulty-btn enem" data-level="ENEM"><span>🎓</span><b>ENEM</b><small>Progressivo</small></button><button class="difficulty-btn insane" data-level="Insano"><span>☠</span><b>Insano</b><small>+40 pts · 1.000 novas</small></button></div></div><div class="quantity-group"><label for="questionCount">Quantidade de perguntas:</label><div class="quantity-options"><button data-count="5">5</button><button data-count="10" class="selected">10</button><button data-count="15">15</button><button data-count="20">20</button></div><label for="categorySelect" class="category-label">Categoria:</label><select id="categorySelect"><option value="Todas">Todas as categorias</option></select></div></article>
+        <article class="study-panel panel"><h3>📚 O que vai cair na sua prova?</h3><p class="study-intro">Digite as matérias ou os assuntos que você precisa estudar. O pato monta um roteiro com o que encontrar no banco local, mas não prevê o conteúdo da prova.</p><form id="studySearchForm" class="study-search-form"><label for="studySearch">Matérias e assuntos</label><input id="studySearch" type="search" maxlength="160" placeholder="Ex.: genética, porcentagem e ecologia" autocomplete="off" required><button type="submit" class="study-build-btn">Montar roteiro</button></form><section id="studyResults" class="study-results" aria-live="polite" hidden><div id="studyPlan"></div><button id="studyPractice" type="button" class="study-practice-btn" hidden>Treinar esses assuntos</button></section></article>
+        <article class="quiz-panel panel"><div class="quiz-top"><div><span class="panel-label">RODADA DE CONHECIMENTO</span><h2>Vamos testar sua mente.</h2></div><div class="round-number"><strong id="questionNumber">00</strong><small id="questionTotal">/ 10</small></div></div><div class="progress-info"><span id="progressText">PRONTO PARA COMEÇAR</span><b id="levelLabel" class="level-label" hidden></b><b id="scoreLabel">Pontuação: 0</b></div><div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+          <div class="question-box"><div class="question-label">✳ SUA PERGUNTA</div><h3 id="question">Clique em “Começar desafio” para receber sua primeira pergunta.</h3><p id="questionHint">Escolha uma alternativa. O pato está analisando cada movimento.</p><div class="answers" id="answers"></div></div>
+          <div class="quiz-actions"><button class="primary-btn" id="startButton">▶ <span>Começar desafio</span></button><button class="primary-btn" id="nextButton" hidden><span>Próxima pergunta</span> →</button><button class="reset-btn" id="resetButton" type="button" hidden>↻ <span>Resetar rodada</span></button><span class="action-note">BANCO COM MAIS DE 1.000 PERGUNTAS</span></div>
+        </article>
+      </section>
+      <aside class="right-column"><article class="side-card panel"><h3>💬 Dicas do Pato</h3><p id="tipText">Se errar, prepare-se... minhas piadas estão em nível avançado! 😈</p></article><article class="side-card panel"><h3>🔥 Desafio especial</h3><div class="challenge-art">🏆</div><p>Acertou todas? Vou reconsiderar seu lugar na cadeia evolutiva. Não se acostume.</p></article><article class="side-card panel"><h3>✨ Como jogar</h3><ol><li>Pesquise os assuntos que vão cair na prova para montar um roteiro e treino.</li><li>Escolha o nível e a categoria.</li><li>Responda antes de avançar.</li><li>Some pontos e supere seu recorde — ou me dê a honra de zoar mais um pouco.</li></ol></article></aside>
+    </section>
+    <footer class="footer"><span>✦ PatoGPT • Mais que um quiz, uma experiência de humilhação! 🦆</span><span>“Até um pato sabe mais que você.” 😎</span></footer>
+  </main>
+  <dialog id="infoDialog" class="modal"><div class="modal-head"><h2 id="dialogTitle">PatoGPT</h2><button id="closeDialog" aria-label="Fechar">✕</button></div><div id="dialogContent"></div></dialog>
+  <noscript>Ative o JavaScript para jogar o PatoGPT.</noscript>
+</body></html>

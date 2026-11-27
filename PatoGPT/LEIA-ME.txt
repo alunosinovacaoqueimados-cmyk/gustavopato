@@ -1,0 +1,31 @@
+PATOGPT — VERSÃO REVISADA
+
+O QUE FOI MELHORADO
+- Interface escura com detalhes dourados/amarelos inspirada na referência enviada.
+- Pato ilustrado em destaque.
+- Banco com 3.678 perguntas disponíveis: 1.720 armazenadas, 958 ENEM e 1.000 questões Insano originais geradas ao carregar.
+- Filtros por dificuldade e categoria.
+- Modo ENEM com 1.000 questões em 14 matérias alternadas e sem repetição entre rodadas ou recargas neste navegador; cada acerto aumenta o nível sem limite numérico, e um erro reinicia a progressão. A dificuldade das questões chega ao máximo no nível 3, com fallback para questões inéditas de outros níveis da matéria quando necessário.
+- Rodadas de 5, 10, 15 ou 20 perguntas (ou menos quando a categoria selecionada tiver poucas).
+- Cinco níveis: Fácil (+10), Médio (+20), Difícil (+30), ENEM (progressivo) e Insano (+40, com 1.000 questões exclusivas e questões ENEM de dificuldade máxima).
+- Busca de assuntos para a prova, com roteiro de revisão baseado nas perguntas e explicações encontradas e rodada de treino personalizada.
+- O roteiro usa os assuntos informados e o banco local; ele não prevê com certeza o conteúdo da prova.
+- Respostas corretas destacadas, explicações, progresso e mensagens do pato.
+- Recorde, ranking e histórico de questões ENEM/Insano vistas salvos neste navegador. Esses modos não repetem questões já usadas entre rodadas ou recargas; se o banco acabar, o jogo avisa em vez de repetir.
+- Layout adaptado para celular e computador.
+
+COMO ABRIR NO WINDOWS / VS CODE
+1. Extraia o arquivo ZIP para uma pasta.
+2. Abra a pasta PatoGPT no VS Code (Arquivo > Abrir Pasta).
+3. No VS Code, clique com o botão direito em index.html.
+4. Escolha “Open with Live Server”.
+5. Não abra o index.html diretamente com duplo clique: o banco dados.json precisa ser servido pelo Live Server.
+
+ESTRUTURA
+index.html
+css/style.css
+js/script.js
+dados.json
+assets/pato.png
+
+O projeto usa perguntas locais; as questões ENEM são originais, geradas a partir de modelos do projeto e não são oficiais. Não gera perguntas com IA em tempo real e não depende de API.
